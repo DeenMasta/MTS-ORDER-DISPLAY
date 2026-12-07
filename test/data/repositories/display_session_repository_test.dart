@@ -12,6 +12,20 @@ void main() {
     expect(session, isNull);
     expect(storage.wasCleared, isTrue);
   });
+
+  test('uses fallback storage when secure storage cannot be read', () async {
+    final secureStorage = ThrowingSessionStorage();
+    final fallbackStorage = FakeSessionStorage(null);
+    final storage = ResilientSessionStorage(
+      secureStorage: secureStorage,
+      fallbackStorage: fallbackStorage,
+    );
+
+    expect(await storage.read(), isNull);
+    await storage.write('paired-session');
+
+    expect(fallbackStorage.value, 'paired-session');
+  });
 }
 
 class FakeSessionStorage implements SessionStorage {
@@ -33,4 +47,18 @@ class FakeSessionStorage implements SessionStorage {
   Future<void> write(String value) async {
     this.value = value;
   }
+}
+
+class ThrowingSessionStorage implements SessionStorage {
+  @override
+  Future<void> clear() =>
+      Future<void>.error(StateError('KeyStore unavailable'));
+
+  @override
+  Future<String?> read() =>
+      Future<String?>.error(StateError('KeyStore unavailable'));
+
+  @override
+  Future<void> write(String value) =>
+      Future<void>.error(StateError('KeyStore unavailable'));
 }

@@ -8,6 +8,7 @@ import 'data/services/app_version_service.dart';
 import 'data/services/display_settings_store.dart';
 import 'data/services/kitchen_alert_player.dart';
 import 'data/services/pos_connection_service.dart';
+import 'data/services/database_session_storage.dart';
 import 'data/services/secure_session_storage.dart';
 import 'data/services/ticket_store.dart';
 import 'ui/features/kitchen/view_models/kitchen_board_view_model.dart';
@@ -18,7 +19,10 @@ import 'ui/core/app_version_view_model.dart';
 class AppDependencies {
   AppDependencies() {
     final sessionRepository = StoredDisplaySessionRepository(
-      storage: SecureSessionStorage(),
+      storage: ResilientSessionStorage(
+        secureStorage: SecureSessionStorage(),
+        fallbackStorage: DatabaseSessionStorage(openDatabase: AppDatabase.open),
+      ),
     );
     final connection = PosConnectionService();
     final deviceIdentityRepository = SecureDeviceIdentityRepository();

@@ -4,8 +4,8 @@
     <application
         android:label="Mysztech ODS"
         android:name="${applicationName}"
-        android:icon="@drawable/kds_order_display_icon_rose"
-        android:roundIcon="@drawable/kds_order_display_icon_rose"
+        android:icon="@drawable/mysztech_ods_logo"
+        android:roundIcon="@drawable/mysztech_ods_logo"
         android:usesCleartextTraffic="true">
         
         <activity

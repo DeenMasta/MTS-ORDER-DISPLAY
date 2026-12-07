@@ -76,10 +76,13 @@ class _MysztechSplash extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Image.asset(
-                        AppAssets.orderDisplayIcon,
-                        width: iconSize,
-                        filterQuality: FilterQuality.high,
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(iconSize * .23),
+                        child: Image.asset(
+                          AppAssets.orderDisplayIcon,
+                          width: iconSize,
+                          filterQuality: FilterQuality.high,
+                        ),
                       ),
                       const SizedBox(height: 24),
                       FittedBox(

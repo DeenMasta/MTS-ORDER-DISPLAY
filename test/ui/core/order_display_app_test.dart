@@ -40,7 +40,7 @@ void main() {
             widget is Image &&
             widget.image is AssetImage &&
             (widget.image as AssetImage).assetName ==
-                'assets/images/kds_order_display_icon_rose.png',
+                'assets/images/mysztech_ods_logo.png',
       ),
       findsOneWidget,
     );
